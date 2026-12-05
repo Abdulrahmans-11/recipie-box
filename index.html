@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090910">
+  <title>RecipeBox — Discover • Cook • Enjoy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#090910">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RecipeBox">
+</head>
+<body>
+  <main class="phone-shell">
+    <!-- SPLASH -->
+    <section id="splashPage" class="screen splash-screen">
+      <div class="splash-brand">
+        <div class="chef-logo"><i class="fa-solid fa-utensils"></i></div>
+        <h1>Recipe<span>Box</span></h1>
+        <p>Discover • Cook • Enjoy</p>
+      </div>
+      <div class="splash-photo">
+        <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=1000" alt="Delicious meal">
+      </div>
+      <div class="splash-bottom">
+        <button class="primary-btn" id="getStarted">Get Started <i class="fa-solid fa-arrow-right"></i></button>
+        <small>Delicious recipes at your fingertips!</small>
+      </div>
+    </section>
+
+    <!-- LOGIN -->
+    <section id="loginPage" class="screen auth-screen hidden">
+      <div class="auth-inner">
+        <div class="auth-logo">
+          <i class="fa-solid fa-utensils"></i>
+          <h1>Recipe<span>Box</span></h1>
+        </div>
+        <h2>Welcome Back!</h2>
+        <p class="muted">Sign in to continue</p>
+        <form id="loginForm">
+          <label class="input-box"><i class="fa-regular fa-envelope"></i><input id="loginEmail" type="email" placeholder="Email address" autocomplete="email" required></label>
+          <label class="input-box"><i class="fa-solid fa-lock"></i><input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" required><button type="button" class="eye-btn" data-toggle="loginPassword" aria-label="Show password"><i class="fa-regular fa-eye"></i></button></label>
+          <div class="auth-options">
+            <label class="remember"><input type="checkbox" id="rememberMe"> Remember me</label>
+            <a href="#" id="forgotPassword">Forgot Password?</a>
+          </div>
+          <button class="primary-btn full-btn" type="submit">Login</button>
+        </form>
+        <p class="auth-switch">Don't have an account? <a href="#" id="showSignup">Sign Up</a></p>
+      </div>
+    </section>
+
+    <!-- SIGN UP -->
+    <section id="signupPage" class="screen auth-screen hidden">
+      <div class="auth-inner">
+        <div class="auth-logo">
+          <i class="fa-solid fa-utensils"></i>
+          <h1>Recipe<span>Box</span></h1>
+        </div>
+        <h2>Create Account</h2>
+        <p class="muted">Join our cooking community</p>
+        <form id="signupForm">
+          <label class="input-box"><i class="fa-regular fa-user"></i><input id="signupName" type="text" placeholder="Your name" autocomplete="name" required></label>
+          <label class="input-box"><i class="fa-regular fa-envelope"></i><input id="signupEmail" type="email" placeholder="Email address" autocomplete="email" required></label>
+          <label class="input-box"><i class="fa-solid fa-lock"></i><input id="signupPassword" type="password" placeholder="Create password (6+ characters)" minlength="6" required></label>
+          <button class="primary-btn full-btn" type="submit">Create Account</button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="#" id="showLogin">Login</a></p>
+      </div>
+    </section>
+
+    <!-- MAIN APP -->
+    <div id="mainApp" class="main-app hidden">
+      <header class="top-header">
+        <div class="brand"><i class="fa-solid fa-utensils"></i> Recipe<span>Box</span></div>
+        <button class="avatar-btn" id="profileButton" aria-label="Open profile"><i class="fa-regular fa-user"></i></button>
+      </header>
+
+      <div class="app-content">
+        <!-- HOME -->
+        <section id="homePage" class="app-page">
+          <div class="welcome-row">
+            <div><h2 id="welcomeHeading">Hello, Chef! 👋</h2><p class="muted">What shall we cook today?</p></div>
+          </div>
+          <label class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="recipeSearch" type="search" placeholder="Search recipes..."></label>
+          <article class="hero-banner">
+            <div class="hero-copy"><small>Special Recipe</small><h2>Butter Chicken</h2><button class="try-btn" data-recipe="butter-chicken">Try Now <i class="fa-solid fa-arrow-right"></i></button></div>
+            <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=650" alt="Butter chicken">
+          </article>
+          <div class="section-heading"><h3>Categories</h3><button class="text-btn" data-page="categoriesPage">See All <i class="fa-solid fa-arrow-right"></i></button></div>
+          <div class="category-strip">
+            <button class="category-chip" data-category="Main Course"><span>🍲</span>Main Course</button>
+            <button class="category-chip" data-category="Snacks"><span>🥟</span>Snacks</button>
+            <button class="category-chip" data-category="Desserts"><span>🧁</span>Desserts</button>
+            <button class="category-chip" data-category="Healthy"><span>🥑</span>Healthy</button>
+          </div>
+          <div class="section-heading"><h3 id="popularHeading">Popular Recipes</h3><button class="text-btn" id="clearSearch">See All <i class="fa-solid fa-arrow-right"></i></button></div>
+          <div id="popularRecipes" class="recipe-list"></div>
+          <div class="section-heading"><h3>Recently Added</h3></div>
+          <div id="recentRecipes" class="recipe-grid"></div>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section id="categoriesPage" class="app-page hidden">
+          <div class="page-heading"><h2>Categories</h2><p class="muted">Explore delicious food collections</p></div>
+          <div id="categoryGrid" class="category-grid"></div>
+        </section>
+
+        <!-- DETAILS -->
+        <section id="recipePage" class="app-page hidden">
+          <div class="detail-image">
+            <button class="round-btn back-btn" data-page="homePage" aria-label="Back"><i class="fa-solid fa-arrow-left"></i></button>
+            <button class="round-btn detail-fav" id="detailFavorite" aria-label="Toggle favourite"><i class="fa-regular fa-heart"></i></button>
+            <img id="detailImage" src="" alt="Recipe">
+          </div>
+          <div class="detail-content">
+            <h2 id="detailName">Recipe Name</h2>
+            <div class="recipe-meta"><span>⭐ <b id="detailRating">4.8</b></span><span><i class="fa-regular fa-clock"></i> <b id="detailTime">30 mins</b></span></div>
+            <div class="tag-row" id="detailTags"></div>
+            <h3>Ingredients</h3><ul id="ingredientsList" class="ingredients-list"></ul>
+            <h3>Instructions</h3><ol id="instructionsList" class="instructions-list"></ol>
+            <button class="primary-btn full-btn" id="startCooking">Start Cooking <i class="fa-solid fa-magnifying-glass"></i></button>
+          </div>
+        </section>
+
+        <!-- SAVED -->
+        <section id="savedPage" class="app-page hidden">
+          <div class="page-heading"><h2>Saved Recipes</h2><p class="muted">Your favourite food collection</p></div>
+          <div id="savedRecipes" class="recipe-list"></div><p id="savedEmpty" class="empty-state hidden">No saved recipes yet. ❤️</p>
+        </section>
+
+        <!-- FAVOURITES -->
+        <section id="favoritesPage" class="app-page hidden">
+          <div class="page-heading"><h2>Favorites</h2><p class="muted">Recipes you love</p></div>
+          <div id="favoriteRecipes" class="recipe-list"></div><p id="favoriteEmpty" class="empty-state hidden">No favourites yet.</p>
+        </section>
+
+        <!-- PROFILE -->
+        <section id="profilePage" class="app-page hidden">
+          <div class="profile-top">
+            <div class="profile-avatar"><i class="fa-solid fa-user-chef"></i></div>
+            <h2 id="profileName">Chef</h2><p id="profileEmail" class="muted"></p>
+            <div class="profile-stats"><div><b id="myRecipeCount">0</b><small>Recipes</small></div><div><b id="myFavoriteCount">0</b><small>Favorites</small></div><div><b id="mySavedCount">0</b><small>Saved</small></div></div>
+          </div>
+          <div class="profile-menu">
+            <button data-page="myRecipesPage"><i class="fa-solid fa-book-open"></i> My Recipes <i class="fa-solid fa-chevron-right"></i></button>
+            <button data-page="favoritesPage"><i class="fa-solid fa-heart"></i> Favorites <i class="fa-solid fa-chevron-right"></i></button>
+            <button id="settingsButton"><i class="fa-solid fa-gear"></i> Settings <i class="fa-solid fa-chevron-right"></i></button>
+            <button id="aboutButton"><i class="fa-solid fa-circle-info"></i> About RecipeBox <i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+          <button class="primary-btn full-btn" id="logoutButton">Logout</button>
+        </section>
+
+        <!-- MY RECIPES -->
+        <section id="myRecipesPage" class="app-page hidden">
+          <div class="section-heading"><h2>My Recipes</h2><button class="primary-btn small-btn" data-page="addRecipePage">+ Add Recipe</button></div>
+          <div id="myRecipesList" class="recipe-list"></div><p id="myRecipesEmpty" class="empty-state hidden">You haven't added any recipes.</p>
+        </section>
+
+        <!-- ADD RECIPE -->
+        <section id="addRecipePage" class="app-page hidden">
+          <div class="page-heading"><h2>Add Your Recipe</h2><p class="muted">Share your cooking creation</p></div>
+          <form id="addRecipeForm" class="recipe-form">
+            <label for="newRecipeName">Recipe Name</label><input id="newRecipeName" type="text" placeholder="Enter recipe name" required>
+            <label for="newRecipeImage">Image URL (optional)</label><input id="newRecipeImage" type="url" placeholder="https://example.com/food.jpg">
+            <label for="newRecipeCategory">Category</label><select id="newRecipeCategory" required><option value="">Select Category</option><option>Main Course</option><option>Snacks</option><option>Desserts</option><option>Healthy</option><option>Breakfast</option><option>Soups</option></select>
+            <label for="newRecipeTime">Cooking Time</label><input id="newRecipeTime" type="text" placeholder="30 mins" required>
+            <label for="newRecipeIngredients">Ingredients (one per line)</label><textarea id="newRecipeIngredients" rows="5" placeholder="2 cups flour&#10;1 cup milk" required></textarea>
+            <label for="newRecipeInstructions">Instructions (one per line)</label><textarea id="newRecipeInstructions" rows="6" placeholder="Mix all ingredients&#10;Cook until ready" required></textarea>
+            <button type="submit" class="primary-btn full-btn">Save Recipe</button>
+          </form>
+        </section>
+      </div>
+
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-page="homePage"><i class="fa-solid fa-house"></i><span>Home</span></button>
+        <button class="nav-item" data-page="savedPage"><i class="fa-regular fa-bookmark"></i><span>Saved</span></button>
+        <button class="nav-item" data-page="favoritesPage"><i class="fa-regular fa-heart"></i><span>Favorites</span></button>
+        <button class="nav-item" data-page="profilePage"><i class="fa-regular fa-user"></i><span>Profile</span></button>
+      </nav>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
